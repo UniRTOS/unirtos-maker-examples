@@ -51,6 +51,7 @@ UniRTOS是移远通信自主开发并持续维护的开发框架，以统一公�
 - [墨水屏温湿度计](e-ink_humiture_demo/README_ZH.md)：在墨水屏上显示周期更新的温湿度信息，支持串口设置墨水屏标签
 - [智能遥控小车](intelligent_rc_car/README_zh.md)：通过阿里云MQTT和浏览器页面远程控制Arduino UNO避障小车。需要可用的SIM卡和Arduino UNO小车。
 - [收音机示例](radio_demo/README_ZH.md)：使用 SI4731 收音模块、EC11 旋钮和 ST7789 LCD 实现 FM 收音机。
+- [循声小车示例](sound_seeking_car/README_zh.md)：基于声源定位模块实现的循声小车案例。
 
 ## 社区与支持
 
