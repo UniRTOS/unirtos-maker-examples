@@ -135,7 +135,7 @@ UNO 固件识别的单字节指令：`F` 纯前进、`A` 超声波避障前进�
 
 ### 验证项目
 
-1. 长按开发板电源键（S1）开机，使用EPAT从上电开始抓取日志，配置方法参考[日志调试教程](https://www.quectel.com.cn/unirtos/docs?docs_page=快速上手/日志调试/日志调试.html)，按*[car]*过滤日志。
+1. 长按开发板电源键（S1）开机，使用EPAT从上电开始抓取日志，配置方法参考[日志调试教程](https://www.quectel.com.cn/unirtos/docs?docs_page=快速上手/日志调试/日志调试.html)，搜索[car]过滤日志。
 2. 出现*[car] [sound] [init] UART0 ready, tx=pin39 rx=pin38 baud=115200*表示声源通道就绪；出现*[car] [uno] [init] UART1 ready, tx=pin18 rx=pin17 baud=9600*表示UNO通道就绪。
 3. 在声源定位模块前拍手或播放声音，确认日志打印*[car][sound][rx] angle=xxx.x deg*。
 4. 断开 USB，使用电池供电，开机后在声源定位模块前拍手或播放声音，观察小车是否跟着声音方向前进。
@@ -148,29 +148,6 @@ UNO 固件识别的单字节指令：`F` 纯前进、`A` 超声波避障前进�
 | [ctrl] [stable]     | 方位不稳定或帧数/时间窗凑不满 |
 | [ctrl] [plan]       | 触发条件没有满足              |
 | [uno] [tx]          | UNO 接线或波特率不对          |
-
-### 运行说明
-
-#### 启动流程
-
-1. `car_control_start()` 依次初始化 UART0（声源模块）与 UART1（UNO）。
-2. 控制任务以自动模式启动，等待稳定的方位。
-
-#### 动作周期
-
-```text
-IDLE（空闲）
-  | 4 帧一致角度（3 秒内）
-  v
-TURN（偏差在死区内则跳过）-> SETTLE -> FORWARD
-  | 时长到
-  v
-COOLDOWN（CAR_CFG_COOLDOWN_MS）-> IDLE
-```
-
-- **方位校验**：角度帧进入环形缓存。凑满 *CAR_CFG_STABLE_FRAMES* 帧、彼此偏差都在 *CAR_CFG_STABLE_SPREAD_DEG* 以内，**且全部落在 *CAR_CFG_STABLE_WINDOW_MS* 时间窗内**，才取均值作为方位。跨度更长的组合属于过期数据，不会触发动作。跨越 0/360 度时按最短弧差处理，不会误判。
-- **声源打断**：动作期间角度帧继续进入环形缓存。当一组一致帧的方位与正在执行的方位相差超过 *CAR_CFG_BARGE_DELTA_DEG* 时，立即停车并按新方位重新开始周期。前进时长不变，因此不会持续前进。要求方位确实发生变化，是为了避免直行时角度不变导致不断自我打断。
-- **冷却时间**：每个周期结束先静置，等电机噪声散去再重新信任声源模块。
 
 # 应用演示
 

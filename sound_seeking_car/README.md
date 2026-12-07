@@ -100,7 +100,7 @@ All tunables live in [main/inc/car_config.h](main/inc/car_config.h). The most im
 | *CAR_CFG_UNO_UART_TX_PIN* / *CAR_CFG_UNO_UART_RX_PIN* | 18 / 17 | UART1 pins for the UNO; update the wiring if you change them. |
 | *CAR_CFG_TURN_MS_PER_DEG* | 11 | Milliseconds per degree of in-place turning, **must be calibrated by measurement**. |
 | *CAR_CFG_DEAD_ZONE_DEG* | 10 | Alignment dead zone; no turn when the deviation is within it. |
-| *CAR_CFG_TURN_DIR_INVERT* | 1 | 0 = bearing 0~180 deg turns right and 180~360 deg turns left; 1 = swap left and right. Set to 1 when the car drives away from the sound. |
+| *CAR_CFG_TURN_DIR_INVERT* | 1 | 0 = bearing 0-180 deg turns right and 180-360 deg turns left; 1 = swap left and right. Set to 1 when the car drives away from the sound. |
 | *CAR_CFG_TURN_SETTLE_MS* | 50 | Settling time between the end of turning and the start of driving forward. |
 | *CAR_CFG_FORWARD_MS* | 2000 | Forward duration of each cycle. |
 
@@ -146,29 +146,6 @@ If the car never moves, work through the log:
 | [ctrl] [stable]      | Bearing unstable, or frame count / time window not satisfied |
 | [ctrl] [plan]        | Trigger conditions not met |
 | [uno] [tx]           | UNO wiring or baud rate is wrong |
-
-### How It Runs
-
-#### Boot Sequence
-
-1. `car_control_start()` initializes UART0 (sound module) and UART1 (UNO).
-2. The control task starts in auto mode, waiting for a stable bearing.
-
-#### Cycle Lifecycle
-
-```text
-IDLE
-  | 4 consistent angle frames within 3 s
-  v
-TURN (skip when inside the dead zone) -> SETTLE -> FORWARD
-  | duration reached
-  v
-COOLDOWN (CAR_CFG_COOLDOWN_MS) -> IDLE
-```
-
-- **Bearing validation.** Frames enter a ring buffer. Once *CAR_CFG_STABLE_FRAMES* frames all lie within *CAR_CFG_STABLE_SPREAD_DEG* of each other **and** all arrived within *CAR_CFG_STABLE_WINDOW_MS*, the mean bearing is used. A set spread over a longer span is stale and is not acted on. Straddling 0/360 degrees is handled with shortest-arc differences.
-- **Sound source interruption.** Frames keep entering the ring buffer during the cycle. When a consistent set differs from the bearing being executed by more than *CAR_CFG_BARGE_DELTA_DEG*, the car stops and restarts the cycle toward the new bearing. The forward duration is unchanged, so the car never keeps driving indefinitely. Requiring a real bearing change is what stops straight driving from interrupting itself.
-- **Cooldown.** Each cycle ends with a pause so motor noise can fade before the sound module is trusted again.
 
 ## Application Demo
 
