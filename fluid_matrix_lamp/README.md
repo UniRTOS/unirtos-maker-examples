@@ -2,7 +2,7 @@
 
 [中文](README_zh.md)
 
-Fluid Matrix Lamp is an interactive lighting example built on UniRTOS, using an EG800Z QuecDuino development board, a 16 × 16 WS2812 LED matrix, and an MPU6500 motion sensor.
+Fluid Matrix Lamp is an interactive lighting example built on UniRTOS, using an EG800Z QuecZ development board, a 16 × 16 WS2812 LED matrix, and an MPU6500 motion sensor.
 
 The project combines motion sensing, LED matrix rendering, and single-button interaction. It provides three modes: gravity-driven fluid simulation, a synthesized spectrum animation, and facial expressions. The gravity mode uses a two-dimensional FLIP/PIC fluid solver so that the fluid moves toward the lower side as the board tilts. The spectrum mode is generated algorithmically and does not require audio input. The expression mode displays happy, sad, surprised, and heart patterns.
 
@@ -14,7 +14,7 @@ This example demonstrates UniRTOS SPI, I2C, GPIO, and multitasking capabilities,
 
 | Resource | Quantity | Description | How to Obtain |
 | :------- | :------- | :---------- | :------------ |
-| QuecDuino development board | 1 | EG800Z board; the project build configuration uses EG800ZCN_LA. | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board | 1 | EG800Z board; the project build configuration uses EG800ZCN_LA. | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | USB data cable | 1 | Connects the PC and development board; use a data-capable USB-A to USB-C cable. | Self-provided |
 | PC | 1 | Windows 10/Windows 11. | Self-provided |
 | WS2812 LED matrix | 1 | 16 × 16 matrix, 256 LEDs; the matrix used in this example operates with a 3.3 V supply. | Self-provided |

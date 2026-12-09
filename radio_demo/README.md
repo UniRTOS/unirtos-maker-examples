@@ -19,7 +19,7 @@ This UniRTOS external application uses an SI4731 radio module, an EC11 rotary en
 
 ### Hardware Requirements
 
-- Quectel EG800Z-CN Quecduino development board using the `EG800ZCN_LA` module configuration
+- Quectel EG800Z-CN QuecZ development board using the `EG800ZCN_LA` module configuration
 - SI4731 FM radio module and FM antenna
 - EC11 rotary encoder module with a push button
 - 2.8-inch ST7789 SPI LCD, physical resolution 240 × 320

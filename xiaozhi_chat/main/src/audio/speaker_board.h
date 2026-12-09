@@ -1,30 +1,30 @@
 #ifndef SPEAKER_TEST_BOARD_H
 #define SPEAKER_TEST_BOARD_H
 
-#define SPEAKER_BOARD_QUECDUINO 0
+#define SPEAKER_BOARD_QUECZ 0
 #define SPEAKER_BOARD_EG800Z_LCD 1
 
 #ifndef SPEAKER_TEST_BOARD
-/* Current target confirmed by user: EG800Z QuecDuino V1.0. */
-#define SPEAKER_TEST_BOARD SPEAKER_BOARD_QUECDUINO
+/* Current target confirmed by user: EG800Z QuecZ V1.0. */
+#define SPEAKER_TEST_BOARD SPEAKER_BOARD_QUECZ
 #endif
 
-#if SPEAKER_TEST_BOARD != SPEAKER_BOARD_QUECDUINO && SPEAKER_TEST_BOARD != SPEAKER_BOARD_EG800Z_LCD
+#if SPEAKER_TEST_BOARD != SPEAKER_BOARD_QUECZ && SPEAKER_TEST_BOARD != SPEAKER_BOARD_EG800Z_LCD
 #error "Unsupported speaker test board"
 #endif
 
-/* Official QuecDuino/MSB reference; legacy LCD keeps its existing I2S path. */
+/* Official QuecZ/MSB reference; legacy LCD keeps its existing I2S path. */
 #ifndef SPEAKER_TEST_OFFICIAL_REFERENCE
-#define SPEAKER_TEST_OFFICIAL_REFERENCE (SPEAKER_TEST_BOARD == SPEAKER_BOARD_QUECDUINO)
+#define SPEAKER_TEST_OFFICIAL_REFERENCE (SPEAKER_TEST_BOARD == SPEAKER_BOARD_QUECZ)
 #endif
-#if SPEAKER_TEST_OFFICIAL_REFERENCE && SPEAKER_TEST_BOARD != SPEAKER_BOARD_QUECDUINO
-#error "Official reference is only for the confirmed QuecDuino board"
+#if SPEAKER_TEST_OFFICIAL_REFERENCE && SPEAKER_TEST_BOARD != SPEAKER_BOARD_QUECZ
+#error "Official reference is only for the confirmed QuecZ board"
 #endif
 
 /* Physical module terminals and actual SDK controller, NOT schematic net names.
- * QuecDuino's nets named I2C0_SCL/SDA route to ALT2 I2C1 on pins67/66. */
-#if SPEAKER_TEST_BOARD == SPEAKER_BOARD_QUECDUINO
-#define SPEAKER_BOARD_NAME "EG800Z QuecDuino V1.0"
+ * QuecZ's nets named I2C0_SCL/SDA route to ALT2 I2C1 on pins67/66. */
+#if SPEAKER_TEST_BOARD == SPEAKER_BOARD_QUECZ
+#define SPEAKER_BOARD_NAME "EG800Z QuecZ V1.0"
 #define SPEAKER_CODEC_I2C_BUS 1U
 #define SPEAKER_CODEC_SCL_MODULE_PIN 67U
 #define SPEAKER_CODEC_SDA_MODULE_PIN 66U

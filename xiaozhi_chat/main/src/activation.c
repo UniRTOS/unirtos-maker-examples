@@ -314,7 +314,7 @@ int xz_activation_run(void)
         "{\"version\":2,\"language\":\"zh-CN\",\"mac_address\":\"%s\","
         "\"uuid\":\"%s\",\"chip_model_name\":\"EG800Z\","
         "\"application\":{\"name\":\"unirtos-xiaozhi\",\"version\":\"1.0.0\"},"
-        "\"board\":{\"type\":\"unirtos-eg800z\",\"name\":\"QuecDuino EG800Z\"},"
+        "\"board\":{\"type\":\"unirtos-eg800z\",\"name\":\"QuecZ EG800Z\"},"
         "\"protocol\":\"websocket\"}", xz_runtime_device_id, xz_runtime_client_id);
     if (count < 0 || (unsigned)count >= sizeof(body)) {
         result = XZ_ACTIVATION_CONFIG;

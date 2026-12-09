@@ -14,7 +14,7 @@ This project demonstrates UniRTOS capabilities in LLM-based conversation and rea
 
 | **Resource** | **Quantity** | **Description** | **How to Obtain** |
 | :--- | :--- | :--- | :--- |
-| QuecDuino development board | 1 | Project hardware platform. Must be equipped with an “EG800ZCN_LA” module. | [Purchase here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board | 1 | Project hardware platform. Must be equipped with an “EG800ZCN_LA” module. | [Purchase here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | USB cable | 1 | Connects the PC to the development board. Use a USB-A-to-USB-C cable that supports data transfer, not charging only. | [Purchase here](https://detail.tmall.com/item.htm?ali_refid=a3_430673_1006%3A1103572855%3AH%3AiN3MzxVVXOSPAWKJATalEI8iKmKqJtEV%3Aeb029f7aacc91614af019d5af9cf8eb7&ali_trackid=282_eb029f7aacc91614af019d5af9cf8eb7&id=792907708735&loginBonus=1&mi_id=0000OnGii6VAwboncMLNvxgujyzZSTVWPKVNZ10CzkTIBXU&mm_sceneid=1_0_27850903_0&priceTId=213e09ef17885029529444013e11cc&skuId=6073745560170&spm=a21n57.sem.item.2&utparam={"aplus_abtest"%3A"80d921898feda47009cd32ee6352cefe"}&xxc=ad_ztc) |
 | PC | 1 | Windows 10 or Windows 11. | Provide your own |
 | SIM card | 1 | A USIM card with working internet access. | Provide your own |

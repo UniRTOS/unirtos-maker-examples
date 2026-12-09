@@ -18,7 +18,7 @@ This project showcases UniRTOS capabilities in continuous voice interaction, scr
 
 | Resource | Qty | Description | Where to get |
 |---|---|---|---|
-| QuecDuino board | 1 | Hardware platform for the project (EG800Z-CN). | [Buy](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ board | 1 | Hardware platform for the project (EG800Z-CN). | [Buy](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | W180 round screen | 1 | W180TE010I-18Z(CTP-A1), 360×360 SPI touch screen, 18-pin bare FPC. | Prepare yourself |
 | ULN2003 driver + 28BYJ-48 stepper | 1 | Head rotation, 5V supply. | Prepare yourself |
 | Speaker | 1 | 2–5 W speaker. | Prepare yourself |
@@ -30,7 +30,7 @@ This project showcases UniRTOS capabilities in continuous voice interaction, scr
 
 ### Hardware Connection
 
-The wiring below applies to the EG800Z QuecDuino V1.0 board. Connect everything with power off.
+The wiring below applies to the EG800Z QuecZ V1.0 board. Connect everything with power off.
 
 1. Connect the W180 touch screen FPC to the board.
 

@@ -10,7 +10,7 @@ With UniRTOS as the core runtime platform, this project combines button triggeri
 
 | Accessory Name              | Quantity | Description                                                  | How to Obtain                                                |
 | :-------------------------- | :------- | :----------------------------------------------------------- | :----------------------------------------------------------- |
-| QuecDuino development board | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LH/EG800ZEU_LH". | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LH/EG800ZEU_LH". | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | USB data cable              | 1        | Used to connect the PC and the development board; a USB-A to USB-C cable of the non "charge-only" type. | [Buy here](https://detail.tmall.com/item.htm?ali_refid=a3_430673_1006:1103572855:H:iN3MzxVVXOSPAWKJATalEI8iKmKqJtEV:eb029f7aacc91614af019d5af9cf8eb7&ali_trackid=282_eb029f7aacc91614af019d5af9cf8eb7&id=792907708735&loginBonus=1&mi_id=0000OnGii6VAwboncMLNvxgujyzZSTVWPKVNZ10CzkTIBXU&mm_sceneid=1_0_27850903_0&priceTId=213e09ef17885029529444013e11cc&skuId=6073745560170&spm=a21n57.sem.item.2&utparam={) |
 | PC                          | 1        | System: Windows 10/Windows 11.                               | Self-provided                                                |
 | SIM card                    | 1        | A USIM card with normal Internet access.                     | Self-provided                                                |

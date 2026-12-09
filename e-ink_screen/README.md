@@ -10,7 +10,7 @@ The project arranges six product areas in three columns and two rows, using bitm
 
 | Resource | Quantity | Description |
 | --- | --- | --- |
-| Quecduino development board | 1 | EG800ZCN_LA with the pin mapping used by this project |
+| QuecZ development board | 1 | EG800ZCN_LA with the pin mapping used by this project |
 | 7.5-inch V2 monochrome e-paper panel | 1 | 800 × 480; compatible with the current V2 OTP full-refresh driver |
 | E-paper driver board | 1 | Current hardware uses an E-Paper Driver HAT Rev2.3 with PWR enable |
 | Power supply and connecting wires | 1 set | Stable panel supply, jumper wires, and a reliable common ground |
@@ -26,7 +26,7 @@ The project arranges six product areas in three columns and two rows, using bitm
 3. Check the power and signal requirements of your hardware. The current application sets module IO to 3.3 V and uses a stable 3.3 V panel supply.
 4. Connect the board to the PC using a USB data cable, check the wiring, and apply power.
 
-| Panel Signal | Quecduino Header | Module PIN | QOSA GPIO | Purpose |
+| Panel Signal | QuecZ Header | Module PIN | QOSA GPIO | Purpose |
 | --- | --- | --- | --- | --- |
 | DIN | D11 | 63 | GPIO13 | Data output |
 | CLK | D13 | 49 | GPIO15 | Clock output |

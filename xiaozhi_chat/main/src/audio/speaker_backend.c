@@ -24,7 +24,7 @@
 #define SPEAKER_TEST_ENABLE 1
 #endif
 #if VOICE_CHAT_ACTIVE && (!SPEAKER_TEST_ENABLE || !SPEAKER_TEST_OFFICIAL_REFERENCE)
-#error "Coze app requires the verified QuecDuino v9 codec backend enabled"
+#error "Coze app requires the verified QuecZ v9 codec backend enabled"
 #endif
 
 #if SPEAKER_TEST_ENABLE
@@ -65,7 +65,7 @@ static void speaker_pa_callback(qosa_bool_t on)
     ret = (int)qosa_pin_get_func((qosa_pin_num_e)SPEAKER_PA_MODULE_PIN, &mux);
     if (ret != QOSA_PINCTRL_SUCCESS) goto fail;
     if (mux != pa_gpio_func) {
-          /* Reclaim the selected PA pin, never use LCD pin26 on QuecDuino. */
+          /* Reclaim the selected PA pin, never use LCD pin26 on QuecZ. */
           QLOGW("speaker: PA pin%u mux changed %u -> %u; restoring GPIO for PA",
               (unsigned)SPEAKER_PA_MODULE_PIN, (unsigned)mux, (unsigned)pa_gpio_func);
           ret = (int)qosa_pin_set_func((qosa_pin_num_e)SPEAKER_PA_MODULE_PIN, pa_gpio_func);
@@ -104,7 +104,7 @@ static int speaker_board_prepare(void)
     QLOGI("speaker: board=EG800Z_LCD V1.1; J0504 speaker; S0501 ON, S0502 OFF");
     QLOGI("speaker: codec I2C0 SCL=module39 SDA=module38; PA_EN module26");
 #else
-    QLOGI("speaker: board=EG800Z QuecDuino V1.0; J10 speaker; I2C1 SCL=67 SDA=66");
+    QLOGI("speaker: board=EG800Z QuecZ V1.0; J10 speaker; I2C1 SCL=67 SDA=66");
     QLOGI("speaker: J13 1-2=module54 PA control; 2-3=fixed enable; actual jumper position NOT detected");
     QLOGW("speaker: module54 path cannot turn off a fixed-enable PA; GPIO readback does not measure amplifier CTRL");
 #endif
@@ -309,7 +309,7 @@ static void speaker_process(void *arg)
     /* Same confirmed board as official main.c; affects the shared GPIO domain.
      * This standalone test has no display/other external peripherals enabled. */
     ret = (int)qosa_gpio_set_voltage(VOL_3_30V);
-    QLOGI("speaker: official QuecDuino GPIO voltage request=3.30V rc=%d; shared domain", ret);
+    QLOGI("speaker: official QuecZ GPIO voltage request=3.30V rc=%d; shared domain", ret);
     if (ret != QOSA_GPIO_SUCCESS) goto cleanup;
 #endif
     ret = speaker_board_prepare();

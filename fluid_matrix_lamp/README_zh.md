@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-流体矩阵灯是一个基于UniRTOS构建的交互式灯光示例，使用EG800Z QuecDuino开发板、16 × 16 WS2812 LED矩阵和MPU6500运动传感器。
+流体矩阵灯是一个基于UniRTOS构建的交互式灯光示例，使用EG800Z QuecZ开发板、16 × 16 WS2812 LED矩阵和MPU6500运动传感器。
 
 本项目结合运动感知、LED矩阵渲染和单按键交互，实现重力流体、合成频谱和表情显示三种模式。重力模式采用二维FLIP/PIC流体求解器，倾斜开发板时，流体会向低侧流动并堆积；频谱模式由算法合成，无需音频输入；表情模式支持开心、难过、惊讶和爱心图案。
 
@@ -14,7 +14,7 @@
 
 | 资源名称 | 数量 | 简要描述 | 获取方法 |
 | :------- | :--- | :------- | :------- |
-| QuecDuino开发板 | 1 | EG800Z开发板，项目构建配置使用EG800ZCN_LA。 | [点此购买](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ开发板 | 1 | EG800Z开发板，项目构建配置使用EG800ZCN_LA。 | [点此购买](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | USB数据线 | 1 | 用于连接PC和开发板，非“仅充电”类型的USB-A转USB-C。 | 自行准备 |
 | PC | 1 | 系统为Windows 10/Windows 11。 | 自行准备 |
 | WS2812 LED矩阵 | 1 | 16 × 16矩阵，共256颗LED；本示例使用的矩阵采用3.3 V供电。 | 自行准备 |

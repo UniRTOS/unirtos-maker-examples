@@ -4,7 +4,7 @@
 
 循声小车是基于 UniRTOS 的声源定位自动行驶小车Demo。
 
-本示例运行在搭载 EG800ZCN_LA 模组的移远 QuecDuino 开发板上，通过 UART0 接收声源定位模块上报的角度帧，解析出声源相对车体的方位，再通过 UART1 以单字节指令转发给小车的 Arduino UNO 主板。UNO 固件经 74HCT595 移位寄存器与 PWM 驱动电机，从而实现跟随声音前进。
+本示例运行在搭载 EG800ZCN_LA 模组的移远 QuecZ 开发板上，通过 UART0 接收声源定位模块上报的角度帧，解析出声源相对车体的方位，再通过 UART1 以单字节指令转发给小车的 Arduino UNO 主板。UNO 固件经 74HCT595 移位寄存器与 PWM 驱动电机，从而实现跟随声音前进。
 
 小车工作模式：对准上报的方位，前进一个周期，然后等待下一次触发。运动期间如果出现新的声源，会打断当前周期并按新方位重新对准。
 
@@ -20,7 +20,7 @@
 
 | 资源 | 数量 | 说明 | 获取方式 |
 | :--- | :--- | :--- | :--- |
-| QuecDuino 开发板 | 1 块 | 示例的硬件平台，必须搭载"EG800ZCN_LA"模组。 | [购买链接](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ 开发板 | 1 块 | 示例的硬件平台，必须搭载"EG800ZCN_LA"模组。 | [购买链接](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | Arduino UNO 避障小车 | 1 套 | 含 Arduino UNO 主板、74HCT595 电机驱动板、直流电机与 HC-SR04 超声波传感器的小车底盘。 | [参考链接](https://item.taobao.com/item.htm?id=1030778130041&mi_id=0000RuW-gDmYqmdl1xP_rNbPzhjG1Bqte_7GIh7RXYUYrQs&spm=tbpc.boughtlist.suborder_itemtitle.1.116d2e8dwXaRi6&skuId=6210011631699) |
 | 声源定位模块 | 1 个 | 通过串口周期性上报 `angle:xxx.0 deg` 角度帧。 | [参考链接](https://item.taobao.com/item.htm?id=1059251787010&mi_id=0000sO1UDpwOVECbLgBHAACZStU1Kh60rdCvjSuSFZqO0cM&spm=tbpc.boughtlist.suborder_itemtitle.1.491b2e8ddXxyqR) |
 | 逻辑电平转换模块 | 1 个 | 建议配置。模块串口为 3.3 V，UNO 为 5 V。 | 自行准备 |

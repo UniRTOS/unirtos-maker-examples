@@ -10,7 +10,7 @@ With UniRTOS as the core runtime platform, this project drives a 1.28-inch GC9A0
 
 | Accessory Name               | Quantity | Description                                                             | How to Obtain |
 | :---------------------------- | :------- | :------------------------------------------------------------------------ | :------------- |
-| QuecDuino development board  | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LA". | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board  | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LA". | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | GC9A01 circular touch screen module | 1  | 1.28-inch 240x240 circular IPS screen (SPI interface), integrated with a CST816T capacitive touch chip (I2C interface) that supports click/double-click/long-press/swipe gesture reporting. | Self-provided |
 | USB data cable                | 1        | Used to connect the PC and the development board; a USB-A to USB-C cable of the non "charge-only" type. | Self-provided |
 | PC                             | 1        | System: Windows 10/Windows 11.                                            | Self-provided |

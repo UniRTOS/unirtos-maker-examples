@@ -3,7 +3,7 @@
  * @brief Wiring and hardware layout: the one file to edit for a wiring change.
  *
  * @details
- * Hardware: EG800Z QuecDuino + 16x16 WS2812 matrix + MPU6500 + one push button.
+ * Hardware: EG800Z QuecZ + 16x16 WS2812 matrix + MPU6500 + one push button.
  *
  * This header is one of the two public, user-editable files in the project; the
  * other is config/app_config.h. Both live under main/inc, separate from the

@@ -10,7 +10,7 @@ With UniRTOS as the core runtime platform, this project reads the water temperat
 
 | Accessory Name              | Quantity | Description                                                                                             | How to Obtain |
 | :--------------------------- | :------- | :------------------------------------------------------------------------------------------------------- | :------------- |
-| QuecDuino development board | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LG".                       | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LG".                       | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | GC9A01 round LCD with CST816T touch | 1 | 1.28-inch 240x240 SPI round display with an I2C capacitive touch controller.                          | Self-provided |
 | DHT11 temperature sensor    | 1        | Single-wire temperature sensor, measures the water temperature (waterproof the probe by yourself).      | Self-provided |
 | SIM card                     | 1        | A SIM card with data service, used to reach the Feishu server.                                          | Self-provided |

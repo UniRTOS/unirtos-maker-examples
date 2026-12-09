@@ -12,7 +12,7 @@ AI聊天机器人方案是一个基于UniRTOS与Coze平台构建的智能语音�
 
 | 资源名称        | 数量 | 简要描述                                           | 获取方法                                                     |
 | :-------------- | :--- | :------------------------------------------------- | :----------------------------------------------------------- |
-| QuecDuino开发板 | 1    | 项目运行硬件平台。                                 | [点此购买](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ开发板 | 1    | 项目运行硬件平台。                                 | [点此购买](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | USB数据线       | 1    | 用于连接PC和开发板，非“仅充电”类型的USB-A转USB-C。 | [点此购买](https://detail.tmall.com/item.htm?ali_refid=a3_430673_1006%3A1103572855%3AH%3AiN3MzxVVXOSPAWKJATalEI8iKmKqJtEV%3Aeb029f7aacc91614af019d5af9cf8eb7&ali_trackid=282_eb029f7aacc91614af019d5af9cf8eb7&id=792907708735&loginBonus=1&mi_id=0000OnGii6VAwboncMLNvxgujyzZSTVWPKVNZ10CzkTIBXU&mm_sceneid=1_0_27850903_0&priceTId=213e09ef17885029529444013e11cc&skuId=6073745560170&spm=a21n57.sem.item.2&utparam={"aplus_abtest"%3A"80d921898feda47009cd32ee6352cefe"}&xxc=ad_ztc) |
 | PC              | 1    | 系统为Windows 10/Windows 11。                      | 自行准备                                                     |
 | SIM卡           | 1    | 可正常上网的USIM卡。                               | 自行准备                                                     |

@@ -4,7 +4,7 @@
 
 The Sound Seeking Car is a sound-localization autonomous car demo built on UniRTOS.
 
-Running on a Quectel QuecDuino development board carrying the EG800ZCN_LA module, the demo receives angle reports from a sound localization module over UART0, parses the sound bearing relative to the car body, and forwards it as single-byte commands over UART1 to the Arduino UNO main board of the car. The UNO firmware drives the motors through a 74HCT595 shift register and PWM, so the car follows the sound and drives forward.
+Running on a Quectel QuecZ development board carrying the EG800ZCN_LA module, the demo receives angle reports from a sound localization module over UART0, parses the sound bearing relative to the car body, and forwards it as single-byte commands over UART1 to the Arduino UNO main board of the car. The UNO firmware drives the motors through a 74HCT595 shift register and PWM, so the car follows the sound and drives forward.
 
 Operating mode: align to the reported bearing, drive forward one cycle, then wait for the next trigger. A new sound source that appears while the car is moving interrupts the current cycle, and the car re-aligns to the new bearing.
 
@@ -20,7 +20,7 @@ Operating mode: align to the reported bearing, drive forward one cycle, then wai
 
 | Resource | Quantity | Description | How to Obtain |
 | :--- | :--- | :--- | :--- |
-| QuecDuino development board | 1 | Hardware platform for the demo; must carry the "EG800ZCN_LA" module. | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board | 1 | Hardware platform for the demo; must carry the "EG800ZCN_LA" module. | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | Arduino UNO obstacle-avoidance car | 1 set | Car chassis with an Arduino UNO main board, a 74HCT595-based motor driver board, DC motors, and an HC-SR04 ultrasonic sensor. | [Reference link](https://item.taobao.com/item.htm?id=1030778130041&mi_id=0000RuW-gDmYqmdl1xP_rNbPzhjG1Bqte_7GIh7RXYUYrQs&spm=tbpc.boughtlist.suborder_itemtitle.1.116d2e8dwXaRi6&skuId=6210011631699) |
 | Sound localization module | 1 | Periodically reports an `angle:xxx.0 deg` angle frame over UART. | [Reference link](https://item.taobao.com/item.htm?id=1059251787010&mi_id=0000sO1UDpwOVECbLgBHAACZStU1Kh60rdCvjSuSFZqO0cM&spm=tbpc.boughtlist.suborder_itemtitle.1.491b2e8ddXxyqR) |
 | Logic level shifter | 1 | Recommended. The module UART runs at 3.3 V while the UNO runs at 5 V. | Prepare separately |

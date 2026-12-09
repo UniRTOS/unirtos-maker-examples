@@ -2,7 +2,7 @@
 #define XIAOZHI_TOUCH_CONFIG_H
 
 /* Enabled explicitly by the Xiaozhi/W180 application, not old offline fixtures
- * or isolated LCD firmware. QuecDuino: shared codec I2C1, RST=J4-5/PIN21. */
+ * or isolated LCD firmware. QuecZ: shared codec I2C1, RST=J4-5/PIN21. */
 #ifndef XIAOZHI_TOUCH_ENABLE
 #define XIAOZHI_TOUCH_ENABLE 0
 #endif

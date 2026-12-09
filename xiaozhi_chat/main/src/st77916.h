@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
-/* Confirmed wiring profile: QuecDuino J5 SPI1 (49/63), CS64, DC20, RESET22.
+/* Confirmed wiring profile: QuecZ J5 SPI1 (49/63), CS64, DC20, RESET22.
  * IM=110, external current-limited backlight, matching 3.3V IOVCC.
  * Espressif default ST77916 init is a reference, NOT this SKU certification. */
 typedef struct {

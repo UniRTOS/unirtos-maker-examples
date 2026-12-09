@@ -10,7 +10,7 @@ With UniRTOS as the core runtime platform, this project reads the MPU6050 over I
 
 | Accessory Name              | Quantity | Description                                                                                             | How to Obtain |
 | :--------------------------- | :------- | :------------------------------------------------------------------------------------------------------- | :------------- |
-| QuecDuino development board | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LA".                       | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
+| QuecZ development board | 1        | Hardware platform for running the project; must carry module model "EG800ZCN_LA".                       | [Buy here](https://www.quecmall.com/goods-detail/2c90800b9e4a2da8019e71fa2b3000df) |
 | Two-wheel balancing car chassis | 1    | Chassis with two geared motors with Hall encoders, a TB6612 motor driver and an MPU6050 (for example the WHEELTEC B570 chassis). The original STM32 board is replaced by the development board. | Self-provided |
 | Battery                      | 1        | Powers the motor driver (VM) and the board; make sure all grounds are connected together.               | Self-provided |
 | Dupont wires                 | Several  | Used to wire the development board to the driver, the encoders and the MPU6050.                         | Self-provided |
