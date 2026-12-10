@@ -30,7 +30,6 @@ target_include_directories(${target} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/main/eink_sdk/Fonts
     ${CMAKE_CURRENT_SOURCE_DIR}/main/eink_sdk/GUI
     ${CMAKE_CURRENT_SOURCE_DIR}/main/aht20
-    ${CMAKE_CURRENT_SOURCE_DIR}/main/uart
 )
 
 # Add your source files here.
