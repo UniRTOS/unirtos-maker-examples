@@ -9,8 +9,8 @@
 
 #define HUMITURE_DATA_COLLECT_INTERVAL_MS 3000
 #define HUMITURE_DATA_COLLECT_WAIT_MS 200
-#define HUMITURE_UART_TEXT_MAX_LEN 27
+#define HUMITURE_LABEL_TEXT_MAX_LEN 27
 
-void humiture_demo_submit_uart_text(const char *text);
+void humiture_demo_submit_label(const char *text);
 
 #endif

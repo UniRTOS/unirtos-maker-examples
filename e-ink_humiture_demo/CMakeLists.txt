@@ -41,7 +41,6 @@ file(GLOB_RECURSE APP_SRC CONFIGURE_DEPENDS
     ${CMAKE_CURRENT_SOURCE_DIR}/main/eink_sdk/Fonts/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/main/eink_sdk/GUI/*.c
     ${CMAKE_CURRENT_SOURCE_DIR}/main/aht20/*.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/main/uart/*.c
 )
 
 target_sources(${target} PRIVATE ${APP_SRC})
@@ -64,7 +63,7 @@ if(_app_external_library_targets)
 	target_link_libraries(${target} PUBLIC ${_app_external_library_targets})
 endif()
 
-# 找到Fonts目录下所有 *cn.c 中文字库文件
+# 鎵惧埌Fonts鐩綍涓嬫墍鏈?*cn.c 涓枃瀛楀簱鏂囦欢
 file(GLOB CN_FONT_SOURCES "main/eink_sdk/Fonts/*cn.c")
 
 foreach(src ${CN_FONT_SOURCES})
