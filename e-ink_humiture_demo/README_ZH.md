@@ -4,35 +4,37 @@
 
 ## 工程概述
 
-本工程是基于 UniRTOS 的外部应用示例，在 3.7 英寸电子纸上显示 AHT20 温度、湿度，以及通过 UART 接收的短文本。传感器任务周期采集数据，显示任务在收到新数据或串口文本后更新画面。
-
+本工程是基于 UniRTOS 的外部应用，在 3.7 英寸电子纸上显示 AHT20
+温湿度及通过 MQTT 接收的短文本。传感器任务周期采集数据，显示任务
+在收到新数据或标签后更新画面。
 
 ## 功能特性
 
-- 通过GPIO复用I2C读取 AHT20 温湿度
-- 通过SPI控制并发送画面信息给到墨水屏
-- 获取串口消息，并显示到墨水屏
-- 初始化时全屏刷新，后续更新标签和温湿度使用局部刷新，可提高刷新间隔到0.5S
-- 显示文本队列最多缓存 8 行；队列满时丢弃最旧文本
-
+- 通过 GPIO 模拟 I2C 读取 AHT20 温湿度。
+- 通过 SPI 控制墨水屏并发送画面数据。
+- 订阅 MQTT 消息，将文本显示在屏幕标签区域。
+- 初始化时全屏刷新，后续按区域刷新。
+- 显示队列最多缓存 8 条标签；队列满时丢弃最旧的一条。
 
 ## 开发准备
 
 ### 硬件要求
 
-- 移远 EG800Z-CN 开发板
-- 3.7 英寸墨水屏模块（EPD_3IN7）
-- AHT20 温湿度传感器
-- CP2102 USB 转 TTL UART 串口模块
-- USB 数据线
-- 面包板及若干杜邦线
-
+- 移远 EG800Z-CN Pico 开发板。
+- 3.7 英寸墨水屏模块（EPD_3IN7）。
+- AHT20 温湿度传感器。
+- 可联网的 SIM 卡和蜂窝数据连接。
+- USB 数据线、合适的接线及电源。
 
 ### 硬件连接
 
+下表为**模组物理 PIN 编号**，不一定是 Pico 排针编号。部分引脚没有
+引出到 Pico 排针，或与板载功能（包括 SIM 接口）共用；接线前请根据
+实际开发板原理图和硬件核对。
+
 #### AHT20 温湿度传感器
 
-| AHT20 引脚 | EG800Z-CN 开发板连接 | 说明 |
+| AHT20 引脚 | EG800Z-CN 连接 | 说明 |
 | --- | --- | --- |
 | VCC | 3.3 V | 传感器电源 |
 | GND | GND | 共地 |
@@ -41,9 +43,9 @@
 
 #### EPD_3IN7 电子纸模块
 
-| 电子纸引脚 | EG800Z-CN 开发板连接 | 说明 |
+| 电子纸引脚 | EG800Z-CN 连接 | 说明 |
 | --- | --- | --- |
-| VCC | 3.3 V 或 5 V，按屏幕板规格选择 | 屏幕电源；接线前核对屏幕板标识/手册 |
+| VCC | 3.3 V 或 5 V，按屏幕板规格选择 | 接线前核对屏幕板标识或手册 |
 | GND | GND | 共地 |
 | DIN | 模组 PIN 63 | SPI MOSI |
 | CLK | 模组 PIN 49 | SPI 时钟 |
@@ -52,77 +54,85 @@
 | RST | 模组 PIN 66 | 复位 |
 | BUSY | 模组 PIN 29 | 忙状态输出 |
 
-#### USB 转 UART 模块
-
-| USB-UART 引脚 | EG800Z-CN 开发板连接 | 说明 |
-| --- | --- | --- |
-| GND | GND | 共地 |
-| RXD | TXD2，模组 PIN 18 | 串口模块接收开发板输出；TX/RX 交叉连接 |
-| TXD | RXD2，模组 PIN 17 | 串口模块发送至开发板输入；TX/RX 交叉连接 |
-
-AHT20 驱动和电子纸接口配置为 3.3 V IO。所有设备需要共地；上电前请确认开发板硬件版本、实际引脚映射以及电子纸转接板允许的输入电压。
-
+AHT20 驱动和电子纸接口配置为 3.3 V I/O。所有设备需要共地；上电前
+请确认电子纸转接板允许的供电电压。
 
 ### 软件要求
 
-- UniRTOS SDK 1.0.5（见 `env_config.json`）
-- UniRTOS 命令行构建环境
-- EPAT 或其他受支持的设备日志查看工具
+- UniRTOS SDK 1.0.5（见 `env_config.json`）。
+- UniRTOS 命令行构建环境。
+- 用于发送测试消息的 MQTT 客户端，以及受支持的设备日志查看工具。
 
 ## 快速上手
 
 ### 1. 搭建开发环境
 
-参考 [UniRTOS 快速入门](https://docs.quectel.com/zh/UniRTOS/UniRTOS%E6%96%87%E6%A1%A3/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html)，安装工具链并准备 SDK。
+参考 [UniRTOS 快速入门](https://docs.quectel.com/zh/UniRTOS/UniRTOS%E6%96%87%E6%A1%A3/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.html)，
+安装工具链并准备 SDK。
 
 ### 2. 项目结构
 
 ```text
-epd_th_tag/
+humiture_demo/
 ├── main/
-│   ├── inc/humiture_demo.h       # 共享配置及 UART 文本接口
-│   ├── src/humiture_demo.c       # 应用注册、任务、同步及页面绘制
+│   ├── inc/humiture_demo.h       # 共享配置及标签接口
+│   ├── src/humiture_demo.c       # 温湿度采集和显示任务
+│   ├── src/humiture_mqtt.c       # MQTT 连接与订阅
 │   ├── aht20/                    # AHT20 软件 I2C 驱动
-│   ├── uart/                     # UART 初始化与文本行解析
-│   └── eink_sdk/
-│       ├── Config/               # GPIO、SPI、延时和设备配置
-│       ├── e-Paper/              # EPD_3IN7 控制器驱动
-│       ├── Fonts/                # ASCII、DSEG7、单位和新宋体字模
-│       └── GUI/                  # 画布图元、文字及图标绘制
-├── media                         # 图片
+│   └── eink_sdk/                 # 屏幕驱动、字库及绘图功能
+├── media/                        # 图片
 ├── menuconfig/                   # 应用配置
 ├── CMakeLists.txt                # 外部应用目标和源文件收集
-├── env_config.json               # UniRTOS SDK 与默认模组配置
+├── env_config.json               # UniRTOS SDK 与模组配置
 ├── README.md                     # 英文说明
 └── README_ZH.md                  # 中文说明
 ```
 
-### 3. 构建项目
+### 3. 配置 MQTT 并构建项目
 
-在项目目录下准备构建环境：
+构建前，请在 [`main/src/humiture_mqtt.c`](main/src/humiture_mqtt.c)
+中替换示例配置：
+
+- 将 `MQTT_SERVER_ADDR` 和 `MQTT_SERVER_PORT` 改为自己的服务器域名
+  和 TLS 端口，`MQTT_CLIENT_NAME` 改为设备客户端 ID，
+  `MQTT_USERNAME` / `MQTT_PASSWORD` 改为设备账号和密码。
+- 如需使用其他主题，将 `MQTT_CONTROL_TOPIC` 改为自己的订阅主题。
+- 将 `g_mqtt_ca_cert` 中的占位内容替换为验证服务器证书所需的
+  PEM 格式 CA 证书。占位内容不是可用证书；请保留 TLS 服务端验证。
+
+程序使用 MQTT 3.1.1、SIM ID 0 和 PDP 上下文 1。填写真实凭据后，
+**不要把修改后的源文件提交到公开仓库**；建议使用权限受限的设备专用
+账号。CA 公钥证书不是私钥：不要将 CA 私钥等秘密放进仓库。编入
+固件的账号密码也可能被从设备中提取。
+
+在项目目录下准备环境并构建：
 
 ```powershell
 unirtos-cli env-setup
-```
-
-为默认模组构建固件。如本机安装的固件版本不同，请替换版本号：
-
-```powershell
 unirtos-cli build -m EG800ZCN_LA -v EG800ZCNLAR01A01_OCPU_20261104
 ```
 
+固件版本号仅作示例，请替换为本机 SDK 已安装的版本。
+
 ### 4. 运行与查看日志
 
-烧录生成的固件，连接电子纸和 AHT20 后给开发板上电。向 UART1 发送以换行符结束的可打印 ASCII 文本，即可在屏幕标题区域显示。
-运行时可在日志工具中看到类似输出，采样值和文本长度会随实际数据变化：
+烧录固件，连接电子纸和 AHT20 后给开发板上电。设备连接成功后以
+QoS 0 订阅 `MQTT_CONTROL_TOPIC`（默认 `humiture_subscribe`）。
+使用连接同一服务器的 MQTT 客户端向该主题发布纯文本，例如 `Hello`；
+不需要换行符或 JSON 包装。
+
+每条标签最多取前 27 字节，超出部分会被截断。标签使用 ASCII 字体，
+请发送可打印英文和数字，不支持直接显示中文。日志中的采样值和
+文本长度随实际数据变化，例如：
 
 ```text
-[e-ink_humiture_demo] Sample: temperature=24.6 C, humidity=57.2% 
-e-Paper busy 
-e-Paper busy release 
-[e-ink_humiture_demo] UART display text queued, length=14/27 
+[emqx-humiture] subscribed to humiture_subscribe
+[e-ink_humiture_demo] Sample: temperature=24.6 C, humidity=57.2%
+[e-ink_humiture_demo] MQTT label queued, length=5/27
 ```
 
+若没有显示，请检查蜂窝数据连接、服务器配置、凭据、CA 证书及主题，
+并查看设备日志。当前代码会记录连接关闭，但没有实现应用层自动重连。
 
 ## 代码概览
 
@@ -131,7 +141,7 @@ e-Paper busy release
 ```mermaid
 flowchart TD
     app["UniRTOS 应用注册表"] --> humiture_init["温湿度 Demo 初始化"]
-    app --> uart_init["UART Demo 初始化"]
+    app --> mqtt_init["MQTT 任务初始化"]
     humiture_init --> sync["创建互斥锁和显示信号量"]
     sync --> sensor_task["创建传感器任务"]
     sync --> display_task["创建显示任务"]
@@ -144,44 +154,41 @@ flowchart TD
     sensor_signal --> delay
     delay --> sample
 
-    uart_init --> uart_rx["UART 接收回调"]
-    uart_rx --> parse["解析并筛选有效文本行"]
-    parse --> queue["文本进入显示队列"]
-    queue --> uart_signal["释放显示信号量"]
+    mqtt_init --> mqtt_connect["连接服务器并订阅主题"]
+    mqtt_connect --> mqtt_rx["接收 MQTT 消息"]
+    mqtt_rx --> queue["标签进入显示队列"]
+    queue --> mqtt_signal["释放显示信号量"]
 
     display_task --> display_init["初始化电子纸"]
     display_init --> wait["等待显示信号量"]
     sensor_signal -. 通知 .-> wait
-    uart_signal -. 通知 .-> wait
-    wait --> read["读取最新温湿度及一条待显示文本（如有）"]
-    read --> refresh["绘制画布并刷新：首次全屏，后续局部"]
+    mqtt_signal -. 通知 .-> wait
+    wait --> read["读取最新温湿度及一条待显示标签（如有）"]
+    read --> refresh["绘制并刷新：首次全屏，后续局部"]
     refresh --> wait
 ```
 
 ### 主要模块
 
-**应用协调（`main/src/humiture_demo.c`、`main/inc/humiture_demo.h`）**
+**应用协调（`main/src/humiture_demo.c`、`main/inc/humiture_demo.h`）**：
+初始化共享数据和同步机制，启动采集与显示任务，并将标签加入队列。
 
-应用入口负责初始化共享数据和任务间同步机制，并启动传感器采集与屏幕显示流程。采集到的新读数或收到新的串口文本后，应用协调层通知显示任务；显示任务读取当前数据并组织页面内容。UART 初始化作为独立应用模块注册，再通过共享接口把文本交给显示流程。
+**温湿度采集（`main/aht20/`）**：初始化和读取 AHT20；配置的采样
+间隔为 3 秒。
 
-**温湿度采集（`main/aht20/`）**
+**MQTT 文本输入（`main/src/humiture_mqtt.c`）**：连接服务器、订阅
+配置的主题，并将收到的文本送入显示队列。
 
-AHT20 驱动负责传感器通信、初始化和测量数据读取。上层采集流程调用驱动取得温湿度结果，并更新应用共享状态；采集失败时不会把无效读数当作新数据通知显示任务。
-
-**串口文本输入（`main/uart/`）**
-
-UART 模块负责串口初始化和接收回调，将连续到达的字符整理为一行文本，并过滤不支持的输入。完整文本通过应用接口进入待显示队列；显示流程从队列取出内容并更新屏幕上的文本区域。
-
-**电子纸显示（`main/eink_sdk/`）**
-
-`Config/` 管理底层引脚、SPI 和设备初始化，`e-Paper/` 封装屏幕控制器操作，`GUI/` 与 `Fonts/` 提供绘图和文字渲染能力。应用显示流程组合温湿度、状态和串口文本形成页面，首次绘制后按更新内容选择相应区域刷新。
+**电子纸显示（`main/eink_sdk/`）**：管理底层引脚、SPI、屏幕控制器、
+绘图和字库；应用首次全屏绘制后按更新内容刷新相应区域。
 
 ## 实物效果
 
 ![电子纸实际显示效果](media/eink-display-demo.png)
 
+
 ## 注意事项
 
-- 请按开发板具体硬件版本确认模块 PIN 编号和信号接线。
-- UART 文本仅支持 ASCII，不支持 UTF-8 多字节字符。
-- 构建命令中的固件版本号为示例，请替换为本机已安装的版本。
+- 请按实际开发板确认引脚映射和供电电压。
+- MQTT 标签最多取 27 字节，建议使用可打印 ASCII 文本。
+- 构建命令中的固件版本号为示例。

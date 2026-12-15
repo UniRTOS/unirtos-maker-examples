@@ -14,7 +14,7 @@
 // Define  task priority as normal
 #define UNIR_AHT20_COLLECT_TASK_PRIO QOSA_PRIORITY_NORMAL
 #define UNIR_EINK_DISPLAY_TASK_PRIO QOSA_PRIORITY_NORMAL
-#define HUMITURE_UART_TEXT_QUEUE_DEPTH 8
+#define HUMITURE_LABEL_TEXT_QUEUE_DEPTH 8
 #define HUMITURE_LOGE(...) QLOGE("[e-ink_humiture_demo] " __VA_ARGS__)
 #define HUMITURE_LOGW(...) QLOGW("[e-ink_humiture_demo] " __VA_ARGS__)
 #define HUMITURE_LOGI(...) QLOGI("[e-ink_humiture_demo] " __VA_ARGS__)
@@ -28,7 +28,7 @@ static qosa_mutex_t g_humiture_data_mutex = QOSA_NULL;
 /**
  * @brief Humiture data structure
  * @param humidity Humidity value accuracy:0.024% range:0~100%
- * @param temperature Temperature value accuracy:0.01°C range:-40~85°C
+ * @param temperature Temperature value accuracy:0.01鎺矯 range:-40~85鎺矯
  */
 typedef struct
 {
@@ -39,12 +39,12 @@ typedef struct
 static humiture_data_t g_humiture_data;
 static humiture_data_t g_humiture_data_last;
 static UBYTE *image = NULL;
-static char g_uart_text_queue[HUMITURE_UART_TEXT_QUEUE_DEPTH][HUMITURE_UART_TEXT_MAX_LEN + 1];
-static unsigned int g_uart_text_head;
-static unsigned int g_uart_text_tail;
-static unsigned int g_uart_text_count;
+static char g_label_text_queue[HUMITURE_LABEL_TEXT_QUEUE_DEPTH][HUMITURE_LABEL_TEXT_MAX_LEN + 1];
+static unsigned int g_label_text_head;
+static unsigned int g_label_text_tail;
+static unsigned int g_label_text_count;
 
-void humiture_demo_submit_uart_text(const char *text)
+void humiture_demo_submit_label(const char *text)
 {
     if (text == NULL || text[0] == '\0' || g_humiture_data_mutex == QOSA_NULL ||
         g_humiture_data_semaphore == QOSA_NULL)
@@ -55,29 +55,29 @@ void humiture_demo_submit_uart_text(const char *text)
     int ret = qosa_mutex_lock(g_humiture_data_mutex, HUMITURE_DATA_COLLECT_WAIT_MS);
     if (ret != QOSA_ERROR_OK)
     {
-        HUMITURE_LOGW("UART text dropped: display queue lock timed out");
+        HUMITURE_LOGW("MQTT label dropped: display queue lock timed out");
         return;
     }
 
-    if (g_uart_text_count == HUMITURE_UART_TEXT_QUEUE_DEPTH)
+    if (g_label_text_count == HUMITURE_LABEL_TEXT_QUEUE_DEPTH)
     {
-        g_uart_text_head = (g_uart_text_head + 1) % HUMITURE_UART_TEXT_QUEUE_DEPTH;
-        g_uart_text_count--;
-        HUMITURE_LOGW("UART display queue full; oldest text dropped");
+        g_label_text_head = (g_label_text_head + 1) % HUMITURE_LABEL_TEXT_QUEUE_DEPTH;
+        g_label_text_count--;
+        HUMITURE_LOGW("MQTT label queue full; oldest label dropped");
     }
 
     size_t length = 0;
-    while (length < HUMITURE_UART_TEXT_MAX_LEN && text[length] != '\0')
+    while (length < HUMITURE_LABEL_TEXT_MAX_LEN && text[length] != '\0')
     {
         length++;
     }
-    memcpy(g_uart_text_queue[g_uart_text_tail], text, length);
-    g_uart_text_queue[g_uart_text_tail][length] = '\0';
-    g_uart_text_tail = (g_uart_text_tail + 1) % HUMITURE_UART_TEXT_QUEUE_DEPTH;
-    g_uart_text_count++;
+    memcpy(g_label_text_queue[g_label_text_tail], text, length);
+    g_label_text_queue[g_label_text_tail][length] = '\0';
+    g_label_text_tail = (g_label_text_tail + 1) % HUMITURE_LABEL_TEXT_QUEUE_DEPTH;
+    g_label_text_count++;
 
-    HUMITURE_LOGI("UART display text queued, length=%u/%u",
-                  (unsigned int)length, (unsigned int)HUMITURE_UART_TEXT_MAX_LEN);
+    HUMITURE_LOGI("MQTT label queued, length=%u/%u",
+                  (unsigned int)length, (unsigned int)HUMITURE_LABEL_TEXT_MAX_LEN);
     qosa_mutex_unlock(g_humiture_data_mutex);
     qosa_sem_release(g_humiture_data_semaphore);
 }
@@ -101,8 +101,8 @@ static int eink_display_init(void)
     }
 
     EPD_3IN7_4Gray_Init();
-    EPD_3IN7_4Gray_Clear(); // 全屏刷白
-    EPD_3IN7_1Gray_Init();  // 切回黑白模式
+    EPD_3IN7_4Gray_Clear(); // 閸忋劌鐫嗛崚椋庢
+    EPD_3IN7_1Gray_Init();  // 閸掑洤娲栨鎴犳濡€崇础
 
     Paint_NewImage(image, EPD_3IN7_WIDTH, EPD_3IN7_HEIGHT, ROTATE_270, WHITE);
     Paint_SetScale(2);
@@ -159,7 +159,7 @@ static int eink_display_refresh_region(UWORD x_start, UWORD y_start,
 }
 
 static int eink_display_refresh_data(humiture_data_t *data, bool *first_flag,
-                                     const char *uart_text)
+                                     const char *label_text)
 {
     if (data == NULL || first_flag == NULL || image == NULL)
     {
@@ -237,18 +237,18 @@ static int eink_display_refresh_data(humiture_data_t *data, bool *first_flag,
         }
     }
 
-    if (uart_text != NULL && uart_text[0] != '\0')
+    if (label_text != NULL && label_text[0] != '\0')
     {
         const UWORD x_start = 10;
         const UWORD y_start = 10;
         const UWORD x_end = 470;
         const UWORD y_end = 34;
         Paint_ClearWindows(x_start, y_start, x_end, y_end, WHITE);
-        Paint_DrawString_EN(x_start, y_start, uart_text, &FontAscii24, WHITE, BLACK);
+        Paint_DrawString_EN(x_start, y_start, label_text, &FontAscii24, WHITE, BLACK);
         if (!initial_refresh &&
             eink_display_refresh_region(x_start, y_start, x_end, y_end) != 0)
         {
-            HUMITURE_LOGW("UART text display refresh failed");
+            HUMITURE_LOGW("MQTT label display refresh failed");
         }
     }
 
@@ -311,7 +311,7 @@ static void humiture_sensor_task(void *ctx)
 static void humiture_display_task(void *ctx)
 {
     humiture_data_t display_data;
-    char uart_text[HUMITURE_UART_TEXT_MAX_LEN + 1];
+    char label_text[HUMITURE_LABEL_TEXT_MAX_LEN + 1];
     int ret;
     if (eink_display_init() != 0)
     {
@@ -337,18 +337,18 @@ static void humiture_display_task(void *ctx)
         }
 
         display_data = g_humiture_data;
-        bool have_uart_text = false;
-        if (g_uart_text_count > 0)
+        bool have_label_text = false;
+        if (g_label_text_count > 0)
         {
-            memcpy(uart_text, g_uart_text_queue[g_uart_text_head], sizeof(uart_text));
-            g_uart_text_head = (g_uart_text_head + 1) % HUMITURE_UART_TEXT_QUEUE_DEPTH;
-            g_uart_text_count--;
-            have_uart_text = true;
+            memcpy(label_text, g_label_text_queue[g_label_text_head], sizeof(label_text));
+            g_label_text_head = (g_label_text_head + 1) % HUMITURE_LABEL_TEXT_QUEUE_DEPTH;
+            g_label_text_count--;
+            have_label_text = true;
         }
         qosa_mutex_unlock(g_humiture_data_mutex);
 
         eink_display_refresh_data(&display_data, &first_flag,
-                      have_uart_text ? uart_text : QOSA_NULL);
+                      have_label_text ? label_text : QOSA_NULL);
         continue;
     next:
         qosa_task_sleep_ms(100);
