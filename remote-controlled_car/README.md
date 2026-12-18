@@ -64,7 +64,7 @@ Open a new PowerShell window and run:
 # Pull the example repository
 unirtos-cli new -r unirtos-maker-examples
 # Enter the project directory
-cd unirtos-maker-examples/intelligent_rc_car
+cd unirtos-maker-examples/remote-controlled_car
 ```
 
 ### Configure Alibaba Cloud
