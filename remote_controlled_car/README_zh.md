@@ -64,7 +64,7 @@
 # 拉取示例仓库
 unirtos-cli new -r unirtos-maker-examples
 # 进入该项目
-cd unirtos-maker-examples/remote-controlled_car
+cd unirtos-maker-examples/remote_controlled_car
 ```
 
 ### 配置阿里云
