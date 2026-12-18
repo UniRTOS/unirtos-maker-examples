@@ -160,6 +160,8 @@ If the screen stays blank, check the supply, common ground, and whether the PIN 
 
 ### Lighting Effects
 
+[media/light_tree.mp4](./media/light_tree.mp4)
+
 ## Community & Support
 
 - [UniRTOS Community](https://forumschinese.quectel.com/c/66-category/66): Ask questions and share projects in the official forum (Chinese).

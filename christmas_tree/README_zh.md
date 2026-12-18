@@ -160,7 +160,7 @@ SUCCESS: Unirtos project built successfully!
 
 ### 灯光效果
 
-
+[media/light_tree.mp4](./media/light_tree.mp4)
 
 ## 社区与支持
 
