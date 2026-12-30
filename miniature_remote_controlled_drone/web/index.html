@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1e1e1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>无人机遥控</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="head">
+    <h1>UniRTOS 无人机遥控</h1>
+    <div class="stats">
+      <span class="stat"><i id="cloudDot" class="dot"></i><b id="cloudStatus">未连接</b></span>
+      <span class="stat"><i id="droneDot" class="dot"></i><b id="droneStatus">离线</b></span>
+      <span class="stat" id="armedBox"><b id="armed">未解锁</b></span>
+      <span class="stat"><em>模式</em><b id="mode">--</b></span>
+      <span class="stat"><em>电池</em><b id="battery">--V</b></span>
+      <span class="stat"><em>油门</em><b id="throttleValue">0</b></span>
+      <span class="stat"><em>偏航</em><b id="yawValue">0</b></span>
+      <span class="stat"><em>横滚</em><b id="rollValue">0</b></span>
+      <span class="stat"><em>俯仰</em><b id="pitchValue">0</b></span>
+      <button class="ghost" id="fullscreen" type="button">全屏</button>
+      <button class="ghost" id="settings" type="button">设置</button>
+    </div>
+  </header>
+
+  <main class="body">
+    <section class="padbox">
+      <span class="padname">左摇杆 · 油门 / 偏航</span>
+      <div class="padwrap"><div class="pad" id="leftStick" aria-label="油门和偏航摇杆"><span class="axis h"></span><span class="axis v"></span><span class="knob" id="leftKnob"></span></div></div>
+    </section>
+
+    <section class="midbox">
+      <div class="grid">
+        <button class="act arm" id="arm" type="button" disabled><span class="ico">▲</span><span class="txt">解锁</span></button>
+        <button class="act lock" id="disarm" type="button" disabled><span class="ico">▼</span><span class="txt">上锁</span></button>
+        <button class="act stop" id="emergency" type="button" disabled><span class="ico">■</span><span class="txt">急停</span></button>
+        <button class="act dbg" id="consoleBtn" type="button"><span class="ico">&gt;_</span><span class="txt">调试</span></button>
+      </div>
+      <div class="msg" id="message" role="status">等待云端连接</div>
+    </section>
+
+    <section class="padbox">
+      <span class="padname">右摇杆 · 俯仰 / 横滚</span>
+      <div class="padwrap"><div class="pad" id="rightStick" aria-label="俯仰和横滚摇杆"><span class="axis h"></span><span class="axis v"></span><span class="knob" id="rightKnob"></span></div></div>
+    </section>
+  </main>
+
+  <section class="dbgpanel" id="consolePanel" hidden>
+    <div class="dbghead">
+      <b>调试命令</b>
+      <span class="dbghint" id="consoleHint">仅限上锁、拆桨台架；准备独立断电</span>
+      <button class="ghost" id="consoleClose" type="button">收起</button>
+    </div>
+    <div class="dbgrow">
+      <button class="chip" data-cmd="PS" type="button">PS 状态</button>
+      <button class="chip" data-cmd="CA" type="button">CA 校准</button>
+      <button class="chip" data-cmd="MFL" type="button">MFL 前左</button>
+      <button class="chip" data-cmd="MFR" type="button">MFR 前右</button>
+      <button class="chip" data-cmd="MRL" type="button">MRL 后左</button>
+      <button class="chip" data-cmd="MRR" type="button">MRR 后右</button>
+    </div>
+    <div class="dbgrow">
+      <input id="consoleInput" maxlength="39" aria-label="调试命令" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PS / PG / PV R_P 0.08 / LOG 3">
+      <button class="chip send" id="consoleSend" type="button">发送</button>
+    </div>
+    <pre class="dbgout" id="consoleOut">等待云端连接。</pre>
+  </section>
+
+  <div class="foot"><span>UNIRTOS FLIGHT CONTROL</span><span id="linkDetail">等待飞行器</span></div>
+</div>
+
+<dialog id="settingsDialog"><form id="settingsForm" method="dialog">
+  <div class="dlghead"><b>连接设置</b><button class="ghost" id="closeSettings" type="button">×</button></div>
+  <label>实例接入地址<input id="host" autocomplete="off" required></label>
+  <label>ProductKey<input id="productKey" autocomplete="off" required></label>
+  <label>网页设备 DeviceName<input id="deviceName" autocomplete="off" required></label>
+  <label>网页设备 DeviceSecret<input id="deviceSecret" type="password" autocomplete="off" required></label>
+  <label>连接协议<select id="protocol"><option value="wss">WSS（加密）</option><option value="ws">WS（未加密）</option></select></label>
+  <button class="chip send" type="submit">保存并连接</button>
+</form></dialog>
+
+<script src="mqtt.min.js"></script>
+<script src="aliyun_sign.js"></script>
+<script src="remote_protocol.js"></script>
+<script src="remote.js"></script>
+</body>
+</html>
