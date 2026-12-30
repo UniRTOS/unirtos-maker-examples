@@ -15,10 +15,7 @@ With UniRTOS as the core runtime platform, this project reads the MPU6500 over S
 | Accessory Name | Quantity | Description | How to Obtain |
 | :--- | :--- | :--- | :--- |
 | Pico development board | 1 | Hardware platform for running the project; must carry module model "EG800ZCN_LA". | [Buy here](https://www.quecmall.com/goods-detail/2c90800b987f06090198aca7bde100a6) |
-| MPU6500 six-axis sensor | 1 | SPI-connected inertial measurement unit used for attitude measurement. | Self-provided |
-| Motor driver / MOSFET | 4 | Verified 3.3 V-level motor driver or MOSFET stage; | Self-provided |
-| Brushed motors and propellers | 4 | Four drive motors and matching propellers; remove all propellers during bench testing. | Self-provided |
-| Drone frame | 1 | Used to mount the motors, the driver stages and the development board. | Self-provided |
+| Drone kit | 1 | Includes an MPU6500 sensor, drone body, four coreless motors, four propellers, and one 3.8 V lithium battery. | [Reference link](https://detail.tmall.com/item.htm?id=1060487124922&mi_id=00004nTqAuIUGQ_nUfTbGH-Nmv2oUhm7_LN-fUgEf33rX2g&spm=tbpc.boughtlist.suborder_itemtitle.1.622a2e8dU6DxDS) |
 | SIM card | 1 | SIM card with an active data plan, used to connect to the Alibaba Cloud MQTT broker. | Self-provided |
 | Dupont wires | Several | Used to connect the development board, the IMU, the motor driver and the power supply. | Self-provided |
 | USB data cable | 1 | Used to connect the PC and the development board; a USB-A to USB-C cable of the non "charge-only" type. | Self-provided |
@@ -83,9 +80,7 @@ This system uses two separate devices in one Alibaba Cloud IoT product:
 - the **drone device**, connected by the firmware over MQTT;
 - the **web device**, connected by the browser over MQTT.
 
-Both devices publish to their own `/user/update` topic and subscribe to their own `/user/get` topic. Create a cloud product rule / router so that updates from the web device are forwarded to the drone device's `/user/get` topic, and updates from the drone are forwarded to the web device's `/user/get` topic.
-
-Example routing logic:
+Both devices publish to their own `/user/update` topic and subscribe to their own `/user/get` topic. Create a cloud product rule / router so that updates from the web device are forwarded to the drone device's `/user/get` topic, and updates from the drone are forwarded to the web device's `/user/get` topic. Example Alibaba Cloud routing logic:
 
 ```javascript
 var DEST_ID = 1000;

@@ -15,10 +15,7 @@
 | 配件名称 | 数量 | 简要描述 | 获取方法 |
 | :--- | :--- | :--- | :--- |
 | Pico 开发板 | 1 | 项目运行硬件平台，需搭载模组型号 "EG800ZCN_LA"。 | [点此购买](https://www.quecmall.com/goods-detail/2c90800b987f06090198aca7bde100a6) |
-| MPU6500 六轴传感器 | 1 | SPI 接口惯性测量单元，用于姿态测量。 | 自行准备 |
-| 电机驱动器 / MOSFET | 4 | 支持 3.3 V 逻辑电平、经过验证的电机驱动或 MOSFET 级； | 自行准备 |
-| 空心杯电机及螺旋桨 | 4 | 四个驱动电机及配套螺旋桨；台架测试时必须卸下全部螺旋桨。 | 自行准备 |
-| 无人机机架 | 1 | 用于安装电机、驱动级和开发板。 | 自行准备 |
+| 无人机套件 | 1 | 包含MPU6500传感器、无人机主体、四个空心杯电机、四个螺旋桨、一块3.8v锂电池 | [参考链接](https://detail.tmall.com/item.htm?id=1060487124922&mi_id=00004nTqAuIUGQ_nUfTbGH-Nmv2oUhm7_LN-fUgEf33rX2g&spm=tbpc.boughtlist.suborder_itemtitle.1.622a2e8dU6DxDS) |
 | SIM 卡 | 1 | 已开通数据业务的 SIM 卡，用于连接阿里云 MQTT 服务器。 | 自行准备 |
 | 杜邦线 | 若干 | 用于连接开发板、IMU、电机驱动器和电源。 | 自行准备 |
 | USB 数据线 | 1 | 用于连接 PC 和开发板，非"仅充电"类型 USB-A 转 USB-C。 | 自行准备 |
@@ -83,9 +80,7 @@ cd unirtos-maker-examples/miniature_remote-controlled_drone
 - **无人机设备**，由固件通过 MQTT 连接；
 - **网页设备**，由浏览器通过 MQTT连接。
 
-两个设备都向各自的 `/user/update` 主题发布，并订阅各自的 `/user/get` 主题。请创建云产品规则/路由，将网页设备的更新转发到无人机设备的 `/user/get` 主题，并将无人机设备的更新转发到网页设备的 `/user/get` 主题。
-
-路由逻辑示例：
+两个设备都向各自的 `/user/update` 主题发布，并订阅各自的 `/user/get` 主题。请创建云产品规则/路由，将网页设备的更新转发到无人机设备的 `/user/get` 主题，并将无人机设备的更新转发到网页设备的 `/user/get` 主题。阿里云路由逻辑示例：
 
 ```javascript
 var DEST_ID = 1000;
