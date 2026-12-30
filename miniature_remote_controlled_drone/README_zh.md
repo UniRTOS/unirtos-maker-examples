@@ -70,7 +70,7 @@ unirtos-cli version
 # 拉取示例仓库
 unirtos-cli new -r unirtos-maker-examples
 # 进入该项目
-cd unirtos-maker-examples/miniature_remote-controlled_drone
+cd unirtos-maker-examples/miniature_remote_controlled_drone
 ```
 
 #### 配置阿里云 IoT

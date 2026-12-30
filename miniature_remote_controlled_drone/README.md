@@ -70,7 +70,7 @@ Open a new PowerShell window and run the following commands:
 # Pull the example repository
 unirtos-cli new -r unirtos-maker-examples
 # Enter the project directory
-cd unirtos-maker-examples/miniature_remote-controlled_drone
+cd unirtos-maker-examples/miniature_remote_controlled_drone
 ```
 
 #### Configuring Alibaba Cloud IoT

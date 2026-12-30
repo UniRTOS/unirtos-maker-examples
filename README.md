@@ -53,6 +53,7 @@ The basic examples target the EG800Z-CN module. Application demos have specific 
 - [Radio Demo](radio_demo/README.md): Build an FM radio using the SI4731 radio module, EC11 rotary encoder, and ST7789 LCD.
 - [sound_seeking_car](sound_seeking_car/README.md):  a sound-seeking car example built on the sound-source localization module.
 - [christmas_tree](christmas_tree/README.md): A Christmas light decoration tree with a spiral tower structure, supporting multiple lighting modes.
+- [miniature_remote_controlled_drone](miniature_remote_controlled_drone/README.md): An example of a small drone based on a PID controller.
 
 ## Community & Support
 

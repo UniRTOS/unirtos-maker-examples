@@ -53,6 +53,7 @@ UniRTOS是移远通信自主开发并持续维护的开发框架，以统一公�
 - [收音机示例](radio_demo/README_ZH.md)：使用 SI4731 收音模块、EC11 旋钮和 ST7789 LCD 实现 FM 收音机。
 - [循声小车示例](sound_seeking_car/README_zh.md)：基于声源定位模块实现的循声小车案例。
 - [圣诞树示例](christmas_tree/README_zh.md)：一颗螺旋塔结构的圣诞灯光装饰树，支持多种灯光模式。
+- [遥控无人机](miniature_remote_controlled_drone/README_zh.md)：一个基于PID控制器的小型无人机示例。
 
 ## 社区与支持
 
